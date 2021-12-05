@@ -92,4 +92,4 @@ Basically, you __must__ have two levels, x.x and x.x.x, and then no more levels.
 To find all the publishers (we have added to the manifests) for a certain mod, just look at `manifests/<modid>/<modid>.yaml` under `packages`.
 
 
-## That's it! Happy contributing!
+That's it! Happy contributing!
