@@ -78,16 +78,10 @@ Basically, you __must__ have two levels, x.x and x.x.x, and then no more levels.
 
 ## Steps if the mod is published by multiple people and one of them has been added already
 
-1. SAME
-2. SAME
++ Steps 1-2 are the same
 3. Move the contents of the folder titled after the modid to a new folder inside itself titled after the publisher. DO NOT MOVE `<modid>.yaml` or any `<publisher>` folders (e. g. the contents of `fabricskyboxes` into `fabricskyboxes/AMereBagatelle/`, without moving the existing (hypothetical) `fabricskyboxes.yaml` or the existing (hypothetical) `thefirethirteen` folder)
-4. IGNORE
-5. IGNORE
-6. IGNORE
-7. IGNORE
-8. SAME
-9. SAME
-10. SAME
++ __IGNORE__ steps 4-7
++ Steps 8-10 are the same
 
 To find all the publishers (we have added to the manifests) for a certain mod, just look at `manifests/<modid>/<modid>.yaml` under `packages`.
 
