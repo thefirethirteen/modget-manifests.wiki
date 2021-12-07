@@ -32,75 +32,45 @@ mods:
 ```
 
 2. In the modId manifest: <br>
-e. g.
+* Change the schema to `../../../doc/validation-schemas/5.0-alpha.2/modId-manifest.json`
+* Remove the `id` key ()
+* Remove the `alternativeNames` array ()
+* Remove extra indentation
+* Add `manifestSpecVersion: "5.0-alpha.2"` above tags
+* Remove the `loaders` array under `packages` ()
+* Change `packageId` (under `packages`) to `publisher` and leave only the publisher, not the entire package
+
+Example for 2:
+
+Starting with:
 ```yaml
 # yaml-language-server: $schema=../../../doc/validation-schemas/4.0/lookup-table.json
 
-- id: architectury
+- id: fabricskyboxes
   alternativeNames:
-    - architectury-api
+    - fabric-skyboxes
   tags:
-    - api
-    - library
+    - cosmetic
+    - utility
+    - miscellaneous
+    - optifine-alternative
   packages:
-    - packageId: architectury.architectury
+    - packageId: fabricskyboxes.AMereBagatelle
       loaders:
         - fabric
 ```
-* Change the schema to `# yaml-language-server: $schema=../../../doc/validation-schemas/5.0-alpha.2/modId-manifest.json` <br>
-`# yaml-language-server: $schema=../../../doc/validation-schemas/4.0/lookup-table.json` becomes `# yaml-language-server: $schema=../../../doc/validation-schemas/5.0-alpha.2/modId-manifest.json`
-* Remove the `id` key () <br>
-`- id: architectury` disappears
-* Remove the `alternativeNames` array () <br>
-```yaml
-  alternativeNames:
-    - architectury-api
-```
-disappears
-* Remove extra indentation
+Final result:
 ```yaml
 # yaml-language-server: $schema=../../../doc/validation-schemas/5.0-alpha.2/modId-manifest.json
 
-  tags:
-    - api
-    - library
-  packages:
-    - packageId: architectury.architectury
-      loaders:
-        - fabric
-```
-becomes
-```yaml
-# yaml-language-server: $schema=../../../doc/validation-schemas/5.0-alpha.2/modId-manifest.json
-
-tags:
-  - api
-  - library
-packages:
-  - packageId: architectury.architectury
-    loaders:
-      - fabric
-```
-* Add `manifestSpecVersion: "5.0-alpha.2"` above tags
-```yaml
 manifestSpecVersion: "5.0-alpha.2"
 tags:
-```
-* Remove the `loaders` array under `packages` ()
-```yaml
-    loaders:
-      - fabric
-```
-disappears
-* Change `packageId` (under `packages`) to `publisher` and leave only the publisher, not the entire package
-```yaml
+  - cosmetic
+  - utility
+  - miscellaneous
+  - optifine-alternative
 packages:
-  - packageId: architectury.architectury
-```
-becomes
-```yaml
-packages:
-  - publisher: architectury
+  - publisher: AMereBagatelle
 ```
 
 WIP
