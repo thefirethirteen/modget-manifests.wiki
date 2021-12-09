@@ -8,4 +8,4 @@ Welcome to the modget-manifests wiki!
 
 ## v5.0-alpha.2 info
 
-[Porting a v5.0-alpha.1 manifest to v5.0-alpha.2 [WIP]](/thefirethirteen/modget-manifests/wiki/Porting-a-v5.0-alpha.1-manifest-to-v5.0-alpha.2.md)
+[Porting a v5.0-alpha.1 manifest to v5.0-alpha.2 [WIP]](/thefirethirteen/modget-manifests/wiki/Porting-a-v5.0-alpha.1-manifest-to-v5.0-alpha.2)
