@@ -15,11 +15,13 @@ modId manifest = a manifest file for a mod (/manifests/_letter_/_modid_/_modid_.
 publisher manifest = a manifest file for a mod published by a specific publisher (/manifests/_letter_/_modid_/_publisher_/_modid_._publisher_.yaml)<br>
 version manifest = a manifest file for a version of a package (/manifests/_letter_/_modid_/_publisher_/\*.x/\*.\*.x/\*) <br>
 
+sub-step = a step that belongs to another step (e. g. step 3 of step 2 or step 2, sub-step 3)
+
 ## Steps
 
 ### 1. Re-add the mod to the lookup table. Remember to order mods alphabetically!
 
-Example for 1: Adding `fabricskyboxes`
+Example: Adding `fabricskyboxes`
 
 ```yaml
 mods:
@@ -34,12 +36,12 @@ mods:
 ```
 
 ### 2. In the publisher manifest
-* Change the schema to `../../../../doc/validation-schemas/5.0-alpha.2/publisher-manifest.json`
-* Change `manifestSpecVersion` to `"5.0-alpha.2"`
-* Add a `loaders` array under `updatedAlternatives` (get `loaders`' contents from [step 3](#3-in-the-modid-manifest), 5th *)
-* Turn the `name` key into a `names` array with an `official` key and an `others` array. Put the value of the former `name` key into the `official` key. (get the values of `others` from [step 3](#3-in-the-modid-manifest), 4rd *; if `alternativeNames` was empty, mark others as null: `others: ~`)
+1. Change the schema to `../../../../doc/validation-schemas/5.0-alpha.2/publisher-manifest.json`
+2. Change `manifestSpecVersion` to `"5.0-alpha.2"`
+3. Add a `loaders` array under `updatedAlternatives` (get `loaders`' contents from [step 3](#3-in-the-modid-manifest), sub-step 5)
+4. Turn the `name` key into a `names` array with an `official` key and an `others` array. Put the value of the former `name` key into the `official` key. (get the values of `others` from [step 3](#3-in-the-modid-manifest), sub-step 4; if `alternativeNames` was empty, mark others as null: `others: ~`)
 
-Example for 2: `/manifests/F/fabricskyboxes/AMereBagatelle/fabricskyboxes.AMereBagatelle.yaml`
+Example: `/manifests/F/fabricskyboxes/AMereBagatelle/fabricskyboxes.AMereBagatelle.yaml`
 
 Starting with:
 ```yaml
@@ -107,15 +109,15 @@ versions:
 ```
 
 ### 3. In the modId manifest
-* Change the schema to `../../../doc/validation-schemas/5.0-alpha.2/modId-manifest.json`
-* Add `manifestSpecVersion: "5.0-alpha.2"` above `id`
-* Remove the `id` key (move to the lookup table; see [step 1](#1-re-add-the-mod-to-the-lookup-table-remember-to-order-mods-alphabetically))
-* Remove the `alternativeNames` array (move to the publisher manifest; see [step 2](#2-in-the-publisher-manifest), 4th *)
-* Remove the `loaders` array (under `packages`) (move to the publisher manifest; see [step 2](#2-in-the-publisher-manifest), 3rd *)
-* Change `packageId` (under `packages`) to `publisher` and leave only the publisher, not the entire package
-* Remove the extra indentation
+1. Change the schema to `../../../doc/validation-schemas/5.0-alpha.2/modId-manifest.json`
+2. Add `manifestSpecVersion: "5.0-alpha.2"` above `id`
+3. Remove the `id` key (move to the lookup table; see [step 1](#1-re-add-the-mod-to-the-lookup-table-remember-to-order-mods-alphabetically))
+4. Remove the `alternativeNames` array (move to the publisher manifest; see [step 2](#2-in-the-publisher-manifest), sub-step 4)
+5. Remove the `loaders` array (under `packages`) (move to the publisher manifest; see [step 2](#2-in-the-publisher-manifest), sub-step 3)
+6. Change `packageId` (under `packages`) to `publisher` and leave only the publisher, not the entire package
+7. Remove the extra indentation
 
-Example for 3: `/manifests/F/fabricskyboxes/fabricskyboxes.yaml`
+Example: `/manifests/F/fabricskyboxes/fabricskyboxes.yaml`
 
 Starting with:
 ```yaml
@@ -154,7 +156,7 @@ packages:
 * Put everything in a `variants` array (except for `manifestSpecVersion`)
 * Add indentation for consistency
 
-Example for 4: `/manifests/F/fabricskyboxes/AMereBagatelle/0.x/0.5.x/0.5.0.yaml`
+Example: `/manifests/F/fabricskyboxes/AMereBagatelle/0.x/0.5.x/0.5.0.yaml`
 
 Starting with:
 ```yaml
